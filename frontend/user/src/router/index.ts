@@ -290,6 +290,11 @@ const router = createRouter({
             component: templateView('About', () => import('../views/About.vue')),
         },
         {
+            path: '/contact',
+            name: 'contact',
+            component: templateView('Contact', () => import('../views/Contact.vue')),
+        },
+        {
             path: '/terms',
             name: 'terms',
             component: templateView('Legal', () => import('../views/Legal.vue')),

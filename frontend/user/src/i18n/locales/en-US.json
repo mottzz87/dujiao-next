@@ -1792,5 +1792,22 @@
     "authInvalid": "Credentials mismatch, please try again",
     "authSubmit": "Save and search",
     "authClear": "Clear saved info"
+  },
+  "contactPage": {
+    "title": "Contact Us",
+    "subtitle": "For orders, warranty and after-sales support, reach us here.",
+    "channelsTitle": "Contact Channels",
+    "comingSoon": "Coming soon",
+    "warrantyTitle": "Warranty & After-Sales",
+    "warranty1": "If an account cannot log in or membership stops working within the warranty period, we replace or reactivate it free of charge.",
+    "warranty2": "After delivery, change the password and bind your own email/phone as soon as possible, and keep them safe.",
+    "warranty3": "Please include your order number when contacting support so we can verify and help quickly.",
+    "faqTitle": "FAQ",
+    "faqQ1": "How fast is delivery after payment?",
+    "faqA1": "Auto-delivery items are sent immediately after successful payment; check your order details or email.",
+    "faqQ2": "What if I cannot log in?",
+    "faqA2": "Double-check the password first; if it still fails, contact us with your order number for a free replacement within warranty.",
+    "faqQ3": "Can I get a refund?",
+    "faqA3": "Undelivered orders can be refunded on request. Delivered digital goods are generally non-refundable, with replacement/reactivation covered by warranty."
   }
 }
