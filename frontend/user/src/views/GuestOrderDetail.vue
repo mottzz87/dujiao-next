@@ -33,7 +33,7 @@
       </div>
 
       <div v-else-if="viewState === 'loading'"
-        class="theme-skeleton h-40 rounded-[22px]">
+        class="theme-skeleton h-28 rounded-[22px]">
       </div>
 
       <div v-else-if="viewState === 'empty'"

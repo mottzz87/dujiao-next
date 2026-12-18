@@ -110,7 +110,7 @@
         </div>
 
         <div v-if="productsLoading" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
-          <div v-for="i in 10" :key="i" class="h-[280px] rounded-lg border bg-card"></div>
+          <div v-for="i in 6" :key="i" class="h-[280px] rounded-lg border bg-card"></div>
         </div>
         <div v-else-if="products.length" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
           <VaultProductCard

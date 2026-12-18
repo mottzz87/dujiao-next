@@ -12,7 +12,7 @@
         </RouterLink>
       </div>
 
-      <div v-if="loading" class="theme-skeleton h-40 rounded-[16px]"></div>
+      <div v-if="loading" class="theme-skeleton h-28 rounded-[16px]"></div>
 
       <EmptyState
         v-else-if="!recharge"

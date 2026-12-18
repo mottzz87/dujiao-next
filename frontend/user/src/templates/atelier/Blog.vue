@@ -28,7 +28,7 @@
       </div>
 
       <div v-if="loading && posts.length === 0" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 6" :key="i" class="theme-skeleton h-[280px] rounded-[16px]"></div>
+        <div v-for="i in 3" :key="i" class="theme-skeleton h-[280px] rounded-[16px]"></div>
       </div>
 
       <div v-else-if="posts.length > 0">

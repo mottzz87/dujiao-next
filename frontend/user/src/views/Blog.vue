@@ -28,7 +28,7 @@
       </div>
 
       <div v-if="loading && posts.length === 0" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 6" :key="i" class="theme-skeleton h-[280px] rounded-[22px]"></div>
+        <div v-for="i in 3" :key="i" class="theme-float rounded-[22px] bg-card p-2" aria-hidden="true"><div class="theme-skeleton h-44 rounded-2xl"></div><div class="space-y-2 px-2.5 pb-2 pt-3"><div class="theme-skeleton h-4 w-2/3 rounded"></div><div class="theme-skeleton h-3 w-1/3 rounded"></div></div></div>
       </div>
 
       <div v-else-if="posts.length > 0" class="list-switching" :class="{ 'is-switching': loading }">

@@ -7,7 +7,7 @@
       </div>
 
       <div v-if="loading && notices.length === 0" class="theme-float flex flex-col gap-1.5 rounded-[22px] bg-card p-2 md:p-3">
-        <div v-for="i in 6" :key="i" class="theme-skeleton h-[72px] rounded-2xl"></div>
+        <div v-for="i in 3" :key="i" class="theme-skeleton h-[72px] rounded-2xl"></div>
       </div>
 
       <!-- 一张面板里逐行排开：日期列在左，标题摘要在右 -->

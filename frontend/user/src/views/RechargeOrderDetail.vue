@@ -9,7 +9,7 @@
         <router-link to="/me/orders" class="text-muted-foreground transition-colors hover:text-foreground text-sm">{{ t('rechargeOrder.backList') }}</router-link>
       </div>
 
-      <div v-if="loading" class="theme-skeleton h-40 rounded-[22px]"></div>
+      <div v-if="loading" class="theme-skeleton h-28 rounded-[22px]"></div>
 
       <EmptyState
         v-else-if="!recharge"

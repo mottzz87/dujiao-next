@@ -33,7 +33,7 @@
         </div>
       </section>
 
-      <div v-else-if="viewState === 'loading'" class="theme-skeleton h-40 rounded-[16px]"></div>
+      <div v-else-if="viewState === 'loading'" class="theme-skeleton h-28 rounded-[16px]"></div>
 
       <div v-else-if="viewState === 'empty'" class="atelier-card rounded-[16px] bg-card p-12 text-center">
         <p class="text-sm text-muted-foreground">{{ t('guestOrderDetail.notFound') }}</p>

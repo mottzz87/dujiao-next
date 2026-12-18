@@ -3,7 +3,7 @@
     <div class="container mx-auto max-w-3xl px-4">
       <div v-if="loading" class="space-y-5">
         <div class="theme-skeleton h-5 w-1/3 rounded"></div>
-        <div class="theme-skeleton h-96 rounded-[22px]"></div>
+        <div class="theme-float space-y-3 rounded-[22px] bg-card p-5 md:p-10" aria-hidden="true"><div class="theme-skeleton h-8 w-2/3 rounded"></div><div class="theme-skeleton h-4 rounded" style="width:100%"></div><div class="theme-skeleton h-4 rounded" style="width:92%"></div><div class="theme-skeleton h-4 rounded" style="width:96%"></div><div class="theme-skeleton h-4 rounded" style="width:70%"></div></div>
       </div>
 
       <article v-else-if="post" class="page-in">

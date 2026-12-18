@@ -169,7 +169,7 @@
         aria-hidden="true"
       >
         <template v-if="isTableView">
-          <div v-for="i in 8" :key="i" class="flex items-center gap-3.5 border-b px-5 py-3.5 last:border-b-0">
+          <div v-for="i in 6" :key="i" class="flex items-center gap-3.5 border-b px-5 py-3.5 last:border-b-0">
             <div class="h-10 w-10 shrink-0 rounded-[10px] theme-skeleton"></div>
             <div class="h-4 w-1/3 rounded theme-skeleton"></div>
             <div class="ml-auto h-5 w-20 rounded theme-skeleton"></div>

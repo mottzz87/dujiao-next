@@ -73,13 +73,13 @@
       <div class="min-w-0 flex-1 pt-4 lg:pt-0">
         <div v-if="loading && groups.length === 0" :class="isList ? 'theme-float rounded-[22px] bg-card p-2 md:p-3' : gridClass" aria-hidden="true">
           <template v-if="isList">
-            <div v-for="i in 8" :key="i" class="flex items-center gap-3 px-2 py-2 md:px-3">
+            <div v-for="i in 6" :key="i" class="flex items-center gap-3 px-2 py-2 md:px-3">
               <div class="h-12 w-12 shrink-0 rounded-xl theme-skeleton"></div>
               <div class="h-4 w-1/3 rounded theme-skeleton"></div>
               <div class="ml-auto h-5 w-20 rounded theme-skeleton"></div>
             </div>
           </template>
-          <div v-for="i in 12" v-else :key="i" class="theme-float rounded-[22px] bg-card p-1.5">
+          <div v-for="i in 6" v-else :key="i" class="theme-float rounded-[22px] bg-card p-1.5">
             <div class="aspect-[16/10] rounded-2xl theme-skeleton"></div>
             <div class="space-y-2 px-2.5 pb-2 pt-3">
               <div class="h-4 w-full rounded theme-skeleton"></div>

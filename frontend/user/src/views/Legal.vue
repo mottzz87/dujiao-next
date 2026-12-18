@@ -6,7 +6,7 @@
     <div class="container mx-auto max-w-3xl flex-1 px-4 pb-16 pt-24">
       <div v-if="loading" class="space-y-5" aria-hidden="true">
         <div class="theme-skeleton h-10 w-1/3 rounded"></div>
-        <div class="theme-skeleton h-96 rounded-[22px]"></div>
+        <div class="theme-float space-y-3 rounded-[22px] bg-card p-5 md:p-10" aria-hidden="true"><div class="theme-skeleton h-8 w-1/3 rounded"></div><div class="theme-skeleton h-4 rounded" style="width:100%"></div><div class="theme-skeleton h-4 rounded" style="width:92%"></div><div class="theme-skeleton h-4 rounded" style="width:96%"></div><div class="theme-skeleton h-4 rounded" style="width:70%"></div></div>
       </div>
 
       <div v-else class="page-in theme-float rounded-[22px] bg-card p-5 md:rounded-[28px] md:p-10">
