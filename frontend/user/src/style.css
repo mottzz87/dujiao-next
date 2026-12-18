@@ -380,19 +380,15 @@ html[data-telegram-mini-app="true"] body {
     margin: var(--ui-section-gap) 0;
   }
 
-  /* Skeleton shimmer */
-  .theme-skeleton {
-    background: linear-gradient(
-      100deg,
-      var(--ui-bg-muted) 30%,
-      color-mix(in srgb, var(--ui-bg-soft) 45%, #fff) 46%,
-      var(--ui-bg-soft) 54%,
-      var(--ui-bg-muted) 70%
-    );
-    background-size: 220% 100%;
-    animation: theme-shimmer 1.6s ease-in-out infinite;
-    border-radius: var(--ui-radius-sm);
+  /* 骨架屏已去掉：占位块不可见，加载只显示轻量小转圈，内容回来错峰淡入 */
+  .theme-skeleton { background: transparent !important; animation: none !important; visibility: hidden; }
+  *:has(> .theme-skeleton) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+  main:has(.theme-skeleton)::after {
+    content: ""; position: fixed; top: 88px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+    border-radius: 50%; border: 2px solid var(--ui-border); border-top-color: #B64F3D;
+    animation: theme-spin 0.8s linear infinite; z-index: 40; pointer-events: none;
   }
+  @keyframes theme-spin { to { transform: rotate(360deg); } }
 
   /* Animation classes */
   /* 无边框浮起的表面：亮色靠柔和阴影，暗色靠一圈细描边 */
