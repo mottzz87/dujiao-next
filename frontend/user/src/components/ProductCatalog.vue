@@ -71,7 +71,7 @@
       </aside>
 
       <div class="min-w-0 flex-1 pt-4 lg:pt-0">
-        <div v-if="loading" :class="isList ? 'theme-float rounded-[22px] bg-card p-2 md:p-3' : gridClass" aria-hidden="true">
+        <div v-if="loading && groups.length === 0" :class="isList ? 'theme-float rounded-[22px] bg-card p-2 md:p-3' : gridClass" aria-hidden="true">
           <template v-if="isList">
             <div v-for="i in 8" :key="i" class="flex items-center gap-3 px-2 py-2 md:px-3">
               <div class="h-12 w-12 shrink-0 rounded-xl theme-skeleton"></div>
@@ -92,7 +92,7 @@
           </div>
         </div>
 
-        <template v-else-if="groups.length > 0">
+        <div v-else-if="groups.length > 0" :key="groups.flatMap((g) => g.products.map((p) => p.id)).join('-')" class="catalog-list" :class="loading && 'is-switching'">
           <!-- 列表模式：每个分类是一张价目表，表头一行、商品一行一条 -->
           <template v-if="isList">
             <section v-for="group in groups" :key="group.categoryId ?? 'uncategorized'" class="theme-float mb-5 rounded-[22px] bg-card p-2 last:mb-0 md:p-3">
@@ -119,8 +119,10 @@
               </div>
               <div class="flex flex-col gap-1.5">
                 <ProductCard
-                  v-for="product in group.products"
+                  v-for="(product, index) in group.products"
                   :key="product.id"
+                  class="catalog-card-in"
+                  :style="{ animationDelay: `${Math.min(index, 11) * 45}ms` }"
                   :product="product"
                   row
                   @click="goToProduct"
@@ -150,6 +152,8 @@
               <ProductCard
                 v-for="(product, index) in group.products"
                 :key="product.id"
+                class="catalog-card-in"
+                :style="{ animationDelay: `${Math.min(index, 11) * 45}ms` }"
                 :product="product"
                 :lead="index === 0 && group.products.length >= LEAD_MIN_GROUP_SIZE"
                 @click="goToProduct"
@@ -167,7 +171,7 @@
             :scroll-top="false"
             @change-page="changePage"
           />
-        </template>
+        </div>
 
         <EmptyState
           v-else

@@ -383,13 +383,14 @@ html[data-telegram-mini-app="true"] body {
   /* Skeleton shimmer */
   .theme-skeleton {
     background: linear-gradient(
-      90deg,
-      var(--ui-bg-muted) 25%,
-      var(--ui-bg-soft) 37%,
-      var(--ui-bg-muted) 63%
+      100deg,
+      var(--ui-bg-muted) 30%,
+      color-mix(in srgb, var(--ui-bg-soft) 45%, #fff) 46%,
+      var(--ui-bg-soft) 54%,
+      var(--ui-bg-muted) 70%
     );
-    background-size: 400% 100%;
-    animation: theme-shimmer 1.4s ease infinite;
+    background-size: 220% 100%;
+    animation: theme-shimmer 1.6s ease-in-out infinite;
     border-radius: var(--ui-radius-sm);
   }
 
@@ -406,6 +407,26 @@ html[data-telegram-mini-app="true"] body {
   /* 次级跳转（查看全部、博客…）：灰底胶囊，悬停反转成墨色 */
   .theme-pill-link {
     @apply inline-flex h-8 shrink-0 items-center gap-0.5 rounded-full bg-secondary pl-3.5 pr-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  /* 商品卡入场：淡入 + 轻微上浮，delay 由模板逐张错峰 */
+  .catalog-card-in {
+    animation: catalog-card-in 0.45s var(--ui-ease-out) both;
+  }
+
+  /* 切换分类时旧列表保留并柔和淡出，数据回来再替换 */
+  .catalog-list {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .catalog-list.is-switching {
+    opacity: 0.45;
+    transform: translateY(4px);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-skeleton, .catalog-card-in { animation: none; }
+    .catalog-list { transition: none; }
   }
 
   .theme-slide-up {
@@ -431,6 +452,11 @@ html[data-telegram-mini-app="true"] body {
 @keyframes theme-shimmer {
   0% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+@keyframes catalog-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes theme-slide-up {
