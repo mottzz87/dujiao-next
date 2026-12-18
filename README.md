@@ -3,22 +3,6 @@
 Dujiao-Next is a digital goods e-commerce platform. This repository contains the complete
 application: the Go backend, the customer storefront, and the admin panel.
 
-## ❤️ Brand Partners (Sponsors)
-
-<table>
-<tr>
-<td width="180"><a href="https://niub.me"><img src="assets/partners/niub.png" alt="openmodel" width="150"></a></td>
-<td> <a href="https://niub.me">NIUB — 数字服务，一站直达(DujiaoNext自营旗舰店)</a> 正在寻找更便捷的 AI 服务、社交账号或数字礼品卡？NIUB（niub.me）专注提供多种虚拟商品与数字服务，让不同类型的数字需求都能在一个站点完成选购。</td>
-</tr>
-<tr>
-<td width="180"><a href="https://t.me/okktrxbot"><img src="assets/partners/okk-bot.png" alt="openmodel" width="150"></a></td>
-<td> <a href="https://t.me/okktrxbot">OKK能量-能量租赁 · 转 USDT 省 80%+ 手续费 · 钱包出入账实时监听 · 群聊秒查地址</a> 转 USDT 前先租一笔能量，比直接消耗 TRX 更省手续费。能量谷峰计价制，采用全网智能比价，自动选择最低报价。</td>
-</tr>
-
-
-
-</table>
-
 ## Tech Stack
 
 | Layer | Stack |

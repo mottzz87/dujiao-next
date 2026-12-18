@@ -7,9 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatDate } from '@/utils/format'
-import { Bot, ExternalLink, Wifi, WifiOff, RefreshCw, Send, KeyRound, ShieldAlert } from 'lucide-vue-next'
-
-const LICENSE_PURCHASE_URL = 'https://dujiao-next.com/services/telegram-bot'
+import { Bot, Wifi, WifiOff, RefreshCw, Send, KeyRound, ShieldAlert } from 'lucide-vue-next'
 
 const { t } = useI18n()
 
@@ -105,12 +103,6 @@ onMounted(() => {
             </p>
           </div>
         </div>
-        <Button as-child size="sm" class="w-full bg-amber-600 hover:bg-amber-700 sm:w-auto">
-          <a :href="LICENSE_PURCHASE_URL" target="_blank" rel="noopener noreferrer">
-            {{ t('telegramBot.licensePurchase.action') }}
-            <ExternalLink class="ml-1.5 h-3.5 w-3.5" />
-          </a>
-        </Button>
       </CardContent>
     </Card>
 

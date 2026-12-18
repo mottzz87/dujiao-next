@@ -4487,7 +4487,7 @@ const messages = {
       },
       licensePurchase: {
         title: '需要授权才能使用 Telegram Bot',
-        desc: 'Telegram Bot 模块需要购买授权后方可启用。授权一次性付费、后续迭代升级无需单独付费，并支持技术指导协助搭建服务。点击下方链接查看授权方案与购买流程。',
+        desc: 'Telegram Bot 模块需要购买授权后方可启用。授权一次性付费、后续迭代升级无需单独付费，并支持技术指导协助搭建服务。',
         securityNote: '为了您的资产交易安全，请认准官方正版授权软件，避免使用来源不明的自制或破解版本造成资金损失。',
         action: '查看授权方案',
       },
@@ -14045,7 +14045,7 @@ const messages = {
       },
       licensePurchase: {
         title: 'License Required to Use Telegram Bot',
-        desc: 'The Telegram Bot module requires a paid license to activate. One-time payment with no additional charges for future updates and upgrades; technical guidance is also available to assist with setup. Click below to view pricing and purchase options.',
+        desc: 'The Telegram Bot module requires a paid license to activate. One-time payment with no additional charges for future updates and upgrades; technical guidance is also available to assist with setup. ',
         securityNote: 'For the safety of your funds and transactions, always use the official licensed software. Avoid self-built or cracked versions from untrusted sources, which may compromise your assets.',
         action: 'View License Options',
       },
