@@ -843,3 +843,24 @@ body:not(.vault-tokens):not(.atelier-tokens) [data-slot='button'].bg-primary {
   --ui-radius-md: 9999px;
   border-radius: 9999px;
 }
+
+/* 全站可点击元素：指针 + hover 反馈 + 按下微缩放（skin only） */
+button:not(:disabled), a[href], [role='button']:not([aria-disabled='true']), [role='link'], .prow,
+summary, label[for], select:not(:disabled), input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled), .post-card, .catalog-card {
+  cursor: pointer;
+}
+button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+@media (hover: hover) {
+  button:not(:disabled), a[href], [role='button']:not([aria-disabled='true']) {
+    transition: filter .18s ease, transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  }
+  button:not(:disabled):hover, [role='button']:not([aria-disabled='true']):hover { filter: brightness(1.06); }
+  a[href]:hover { filter: brightness(1.08); }
+  .post-card:hover, .catalog-card:hover, .prow:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(37,37,34,.28); }
+}
+button:not(:disabled):active, a[href]:active, [role='button']:not([aria-disabled='true']):active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  button, a[href], [role='button'], .post-card, .catalog-card { transition: none; }
+  .post-card:hover, .catalog-card:hover, .prow:hover, button:active, a[href]:active { transform: none; }
+}
