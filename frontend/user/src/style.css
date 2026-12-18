@@ -424,9 +424,36 @@ html[data-telegram-mini-app="true"] body {
     pointer-events: none;
   }
 
+  /* 全站内容入场：淡入 + 轻微上浮（与商品卡同一套） */
+  .page-in { animation: catalog-card-in 0.45s var(--ui-ease-out) both; }
+  /* 列表错峰入场：子项逐个延迟 */
+  .stagger-in > * { animation: catalog-card-in 0.45s var(--ui-ease-out) both; }
+  .stagger-in > *:nth-child(2) { animation-delay: 45ms; }
+  .stagger-in > *:nth-child(3) { animation-delay: 90ms; }
+  .stagger-in > *:nth-child(4) { animation-delay: 135ms; }
+  .stagger-in > *:nth-child(5) { animation-delay: 180ms; }
+  .stagger-in > *:nth-child(6) { animation-delay: 225ms; }
+  .stagger-in > *:nth-child(7) { animation-delay: 270ms; }
+  .stagger-in > *:nth-child(8) { animation-delay: 315ms; }
+  .stagger-in > *:nth-child(n+9) { animation-delay: 360ms; }
+  /* 已有内容时刷新/翻页：保留旧内容柔和淡出，不闪骨架 */
+  .list-switching { transition: opacity 0.25s ease, transform 0.25s ease; }
+  /* 列表页容器最小高度：内容少时不骤缩、页脚不跳 */
+  .list-min-h { min-height: min(62vh, 560px); transition: min-height 0.3s ease; }
+  .list-switching.is-switching { opacity: 0.45; transform: translateY(4px); pointer-events: none; }
+
+  /* 弹窗入场：淡入 + 轻微上浮缩放 */
+  [role="dialog"], [role="alertdialog"] { animation: dialog-in 0.3s var(--ui-ease-out) both; }
+  /* 按钮 loading/禁用态柔和过渡，spinner 统一节奏 */
+  button[data-slot="button"] { transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.15s ease; }
+  button[data-slot="button"]:disabled { opacity: 0.65; }
+  button[data-slot="button"]:not(:disabled):active { transform: scale(0.98); }
+  .animate-spin { animation-duration: 0.9s; }
+
   @media (prefers-reduced-motion: reduce) {
-    .theme-skeleton, .catalog-card-in { animation: none; }
-    .catalog-list { transition: none; }
+    .theme-skeleton, .catalog-card-in, .page-in, .stagger-in > *,
+    [role="dialog"], [role="alertdialog"], .animate-spin { animation: none; }
+    .catalog-list, .list-switching, button[data-slot="button"] { transition: none; }
   }
 
   .theme-slide-up {
@@ -457,6 +484,11 @@ html[data-telegram-mini-app="true"] body {
 @keyframes catalog-card-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes theme-slide-up {

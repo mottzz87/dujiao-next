@@ -15,7 +15,7 @@
 
           <!-- Loading -->
           <div v-if="loading" class="space-y-3">
-            <div v-for="idx in 3" :key="idx" class="h-16 animate-pulse rounded-xl border bg-muted"></div>
+            <div v-for="idx in 3" :key="idx" class="h-16  theme-skeleton  rounded-xl border"></div>
           </div>
 
           <!-- No credential / null -->

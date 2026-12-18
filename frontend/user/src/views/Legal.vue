@@ -4,11 +4,12 @@
     <!-- Navbar is global -->
 
     <div class="container mx-auto max-w-3xl flex-1 px-4 pb-16 pt-24">
-      <div v-if="loading" class="flex justify-center py-20">
-        <Loader2 class="h-8 w-8 animate-spin text-muted-foreground" />
+      <div v-if="loading" class="space-y-5" aria-hidden="true">
+        <div class="theme-skeleton h-10 w-1/3 rounded"></div>
+        <div class="theme-skeleton h-96 rounded-[22px]"></div>
       </div>
 
-      <div v-else class="theme-float rounded-[22px] bg-card p-5 md:rounded-[28px] md:p-10">
+      <div v-else class="page-in theme-float rounded-[22px] bg-card p-5 md:rounded-[28px] md:p-10">
         <h1 class="mb-8 border-b pb-6 text-[28px] font-bold leading-tight tracking-tight md:text-[40px]">
           {{ title }}
         </h1>
@@ -28,7 +29,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { FileText, Loader2 } from 'lucide-vue-next'
+import { FileText } from 'lucide-vue-next'
 import { useLegal } from '../composables/useLegal'
 
 const { t } = useI18n()

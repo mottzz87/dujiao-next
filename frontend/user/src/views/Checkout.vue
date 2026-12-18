@@ -22,7 +22,7 @@
         action-to="/products"
       />
 
-      <div v-else class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+      <div v-else class="page-in stagger-in grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         <div class="flex flex-col gap-5 lg:col-span-7">
           <section :class="panel">
             <h2 :class="panelTitle">{{ t('checkout.itemsTitle') }}</h2>

@@ -6,7 +6,7 @@
         <p class="mt-1 text-sm text-muted-foreground">{{ t('notice.subtitle') }}</p>
       </div>
 
-      <div v-if="loading" class="atelier-card divide-y overflow-hidden rounded-[16px] bg-card">
+      <div v-if="loading && notices.length === 0" class="atelier-card divide-y overflow-hidden rounded-[16px] bg-card">
         <div v-for="i in 6" :key="i" class="flex items-center gap-4 px-5 py-4">
           <div class="h-10 w-10 shrink-0 rounded-[10px] theme-skeleton"></div>
           <div class="flex-1 space-y-2">

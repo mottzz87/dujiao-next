@@ -41,7 +41,7 @@
         <p class="text-muted-foreground">{{ t('guestOrderDetail.notFound') }}</p>
       </div>
 
-      <div v-else-if="viewState === 'detail' && order" class="space-y-6">
+      <div v-else-if="viewState === 'detail' && order" class="page-in stagger-in space-y-6">
         <div class="theme-float rounded-[22px] bg-card p-5 md:p-6">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>

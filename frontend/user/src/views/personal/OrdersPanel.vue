@@ -85,7 +85,7 @@
       </div>
 
       <div v-if="orderLoading" class="space-y-4">
-        <div v-for="i in 3" :key="i" class="h-24 animate-pulse rounded-2xl border bg-muted"></div>
+        <div v-for="i in 3" :key="i" class="h-24  theme-skeleton  rounded-2xl border"></div>
       </div>
 
       <EmptyState
@@ -96,7 +96,7 @@
         action-to="/products"
       />
 
-      <div v-else class="space-y-4">
+      <div v-else class="stagger-in space-y-4">
         <div
           v-for="order in orders"
           :key="order.order_no"
@@ -190,7 +190,7 @@
       </div>
 
       <div v-if="rechargeLoading" class="space-y-4">
-        <div v-for="i in 3" :key="i" class="h-24 animate-pulse rounded-2xl border bg-muted"></div>
+        <div v-for="i in 3" :key="i" class="h-24  theme-skeleton  rounded-2xl border"></div>
       </div>
 
       <EmptyState
@@ -201,7 +201,7 @@
         action-to="/me/wallet"
       />
 
-      <div v-else class="space-y-4">
+      <div v-else class="stagger-in space-y-4">
         <div
           v-for="ro in rechargeOrders"
           :key="ro.recharge_no"

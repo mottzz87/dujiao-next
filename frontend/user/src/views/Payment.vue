@@ -206,7 +206,7 @@
         </div>
       </div>
 
-      <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+      <div v-else class="page-in grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
         <div class="lg:col-span-2 space-y-5">
           <div class="theme-float rounded-[22px] bg-card p-5 md:p-6">
             <h2 class="mb-4 text-[17px] font-bold">{{ t('payment.orderInfo') }}</h2>

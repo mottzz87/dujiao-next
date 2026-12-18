@@ -32,7 +32,7 @@
     </div>
 
     <div v-if="loading" class="space-y-3">
-      <div v-for="idx in 3" :key="idx" class="h-20 animate-pulse rounded-xl border bg-muted"></div>
+      <div v-for="idx in 3" :key="idx" class="h-20  theme-skeleton  rounded-xl border"></div>
     </div>
 
     <div v-else-if="rows.length === 0" class="rounded-xl border border-dashed px-4 py-8 text-sm text-muted-foreground">
@@ -98,7 +98,7 @@
             </Button>
           </div>
 
-          <div v-if="detailLoading" class="h-24 animate-pulse rounded-xl border bg-muted"></div>
+          <div v-if="detailLoading" class="h-24  theme-skeleton  rounded-xl border"></div>
           <div v-else class="space-y-4">
             <ResellerProductRuleEditor
               v-model="productForm"

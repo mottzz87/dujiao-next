@@ -18,7 +18,7 @@
       </Alert>
 
       <div v-if="loading" class="space-y-3">
-        <div v-for="idx in 3" :key="idx" class="h-16 animate-pulse rounded-xl border bg-muted"></div>
+        <div v-for="idx in 3" :key="idx" class="h-16  theme-skeleton  rounded-xl border"></div>
       </div>
 
       <template v-else-if="dashboard?.opened">
@@ -122,12 +122,12 @@
       </div>
 
       <div v-if="commissionsLoading" class="space-y-3">
-        <div v-for="idx in 3" :key="idx" class="h-14 animate-pulse rounded-xl border bg-muted"></div>
+        <div v-for="idx in 3" :key="idx" class="h-14  theme-skeleton  rounded-xl border"></div>
       </div>
       <div v-else-if="commissions.length === 0" class="rounded-xl border border-dashed px-4 py-6 text-sm text-muted-foreground">
         {{ t('personalCenter.affiliate.commissionEmpty') }}
       </div>
-      <div v-else class="overflow-x-auto rounded-xl border">
+      <div v-else class="page-in overflow-x-auto rounded-xl border">
         <Table>
           <TableHeader>
             <TableRow class="bg-muted/50">
@@ -170,12 +170,12 @@
       </div>
 
       <div v-if="withdrawsLoading" class="space-y-3">
-        <div v-for="idx in 3" :key="idx" class="h-14 animate-pulse rounded-xl border bg-muted"></div>
+        <div v-for="idx in 3" :key="idx" class="h-14  theme-skeleton  rounded-xl border"></div>
       </div>
       <div v-else-if="withdraws.length === 0" class="rounded-xl border border-dashed px-4 py-6 text-sm text-muted-foreground">
         {{ t('personalCenter.affiliate.withdrawEmpty') }}
       </div>
-      <div v-else class="overflow-x-auto rounded-xl border">
+      <div v-else class="page-in overflow-x-auto rounded-xl border">
         <Table>
           <TableHeader>
             <TableRow class="bg-muted/50">

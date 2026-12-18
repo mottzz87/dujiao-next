@@ -17,7 +17,7 @@
       </div>
 
       <!-- Product Content -->
-      <div v-else-if="product">
+      <div v-else-if="product" class="page-in">
         <BreadcrumbNav
           class="mb-5"
           :items="[

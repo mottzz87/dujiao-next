@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-background pb-16 pt-24 text-foreground">
-    <div class="container mx-auto px-4">
+    <div class="container mx-auto px-4 list-min-h">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
           <h1 class="text-[28px] font-bold tracking-tight">{{ t('nav.blog') }}</h1>
@@ -27,12 +27,12 @@
         </label>
       </div>
 
-      <div v-if="loading" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div v-if="loading && posts.length === 0" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         <div v-for="i in 6" :key="i" class="theme-skeleton h-[280px] rounded-[22px]"></div>
       </div>
 
-      <div v-else-if="posts.length > 0">
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div v-else-if="posts.length > 0" class="list-switching" :class="{ 'is-switching': loading }">
+        <div class="stagger-in grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <!-- 第一篇横向铺开当头条，其余等宽 -->
           <article
             v-for="(post, index) in posts"

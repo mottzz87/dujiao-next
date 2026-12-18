@@ -1,18 +1,18 @@
 <template>
   <div class="min-h-screen bg-background pb-16 pt-24 text-foreground">
-    <div class="container mx-auto max-w-4xl px-4">
+    <div class="container mx-auto max-w-4xl px-4 list-min-h">
       <div class="mb-6">
         <h1 class="text-[28px] font-bold tracking-tight">{{ t('nav.notice') }}</h1>
         <p class="mt-1 text-sm text-muted-foreground">{{ t('notice.subtitle') }}</p>
       </div>
 
-      <div v-if="loading" class="theme-float flex flex-col gap-1.5 rounded-[22px] bg-card p-2 md:p-3">
+      <div v-if="loading && notices.length === 0" class="theme-float flex flex-col gap-1.5 rounded-[22px] bg-card p-2 md:p-3">
         <div v-for="i in 6" :key="i" class="theme-skeleton h-[72px] rounded-2xl"></div>
       </div>
 
       <!-- 一张面板里逐行排开：日期列在左，标题摘要在右 -->
-      <div v-else-if="notices.length > 0">
-        <div class="theme-float flex flex-col gap-1.5 rounded-[22px] bg-card p-2 md:p-3">
+      <div v-else-if="notices.length > 0" class="list-switching" :class="{ 'is-switching': loading }">
+        <div class="stagger-in theme-float flex flex-col gap-1.5 rounded-[22px] bg-card p-2 md:p-3">
           <router-link
             v-for="notice in notices"
             :key="notice.id"

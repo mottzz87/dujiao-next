@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-background text-foreground pt-24 pb-16">
-    <div class="container mx-auto px-4">
+    <div class="container mx-auto px-4 list-min-h">
       <div class="mb-6">
         <h1 class="mb-1 text-[28px] font-bold tracking-tight flex items-center gap-3">
           <ClipboardList class="w-8 h-8 opacity-70" />
@@ -32,13 +32,17 @@
         </Alert>
       </div>
 
+      <div v-if="loading && orders.length === 0" class="space-y-4" aria-hidden="true">
+        <div v-for="i in 3" :key="i" class="theme-skeleton h-28 rounded-[22px]"></div>
+      </div>
+
       <EmptyState
-        v-if="orders.length === 0 && !loading"
+        v-else-if="orders.length === 0 && !loading"
         icon="order"
         :description="emptyMessage"
       />
 
-      <div v-else class="space-y-4">
+      <div v-else class="stagger-in list-switching space-y-4" :class="{ 'is-switching': loading }">
         <div v-for="order in orders" :key="order.order_no"
           class="theme-float rounded-[22px] bg-card p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>

@@ -291,11 +291,11 @@
             </div>
           </template>
 
-          <ProfilePanel v-else-if="currentSection === 'profile'" />
-          <SecurityPanel v-else-if="currentSection === 'security'" />
-          <OrdersPanel v-else-if="currentSection === 'orders'" />
-          <WalletPanel v-else-if="currentSection === 'wallet'" />
-          <AffiliatePanel v-else-if="currentSection === 'affiliate'" />
+          <ProfilePanel v-else-if="currentSection === 'profile'"  class="page-in" />
+          <SecurityPanel v-else-if="currentSection === 'security'"  class="page-in" />
+          <OrdersPanel v-else-if="currentSection === 'orders'"  class="page-in" />
+          <WalletPanel v-else-if="currentSection === 'wallet'"  class="page-in" />
+          <AffiliatePanel v-else-if="currentSection === 'affiliate'"  class="page-in" />
           <div v-else-if="currentSection === 'reseller' && canAccessResellerConsole" class="theme-float rounded-[22px] bg-card p-5 md:p-6">
             <h2 class="text-xl font-bold text-foreground">{{ t('resellerConsole.title') }}</h2>
             <p class="mt-2 text-sm text-muted-foreground">{{ t('resellerConsole.dashboard.description') }}</p>
@@ -303,9 +303,9 @@
               <router-link to="/reseller">{{ t('resellerConsole.nav.dashboard') }}</router-link>
             </Button>
           </div>
-          <GiftCardPanel v-else-if="currentSection === 'giftCard'" />
-          <ApiPanel v-else-if="currentSection === 'api'" />
-          <OrdersPanel v-else />
+          <GiftCardPanel v-else-if="currentSection === 'giftCard'"  class="page-in" />
+          <ApiPanel v-else-if="currentSection === 'api'"  class="page-in" />
+          <OrdersPanel v-else  class="page-in" />
         </section>
       </div>
     </div>

@@ -52,7 +52,7 @@
         @action="debouncedLoadOrder()"
       />
 
-      <div v-else class="space-y-6">
+      <div v-else class="page-in stagger-in space-y-6">
         <div class="theme-float rounded-[22px] bg-card p-5 md:p-6">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>

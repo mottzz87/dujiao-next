@@ -6,7 +6,7 @@
         <div class="theme-skeleton h-96 rounded-[22px]"></div>
       </div>
 
-      <article v-else-if="post">
+      <article v-else-if="post" class="page-in">
         <nav class="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
           <router-link to="/" class="transition-colors hover:text-foreground">{{ t('nav.home') }}</router-link>
           <span aria-hidden="true">/</span>

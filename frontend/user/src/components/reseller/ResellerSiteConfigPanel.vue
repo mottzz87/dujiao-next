@@ -24,7 +24,7 @@
     </Alert>
 
     <div v-if="loading" class="space-y-3">
-      <div v-for="idx in 4" :key="idx" class="h-14 animate-pulse rounded-xl border bg-muted"></div>
+      <div v-for="idx in 4" :key="idx" class="h-14  theme-skeleton  rounded-xl border"></div>
     </div>
 
     <div v-else-if="!canEdit" class="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">

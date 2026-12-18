@@ -6,7 +6,7 @@
         <div v-if="bannerLoading" class="theme-skeleton" :class="[bannerSizeClass, showNewsPanel ? 'lg:col-span-8' : 'lg:col-span-12']"></div>
         <div
           v-else
-          class="relative isolate flex flex-col justify-end overflow-hidden p-6 md:p-12"
+          class="page-in relative isolate flex flex-col justify-end overflow-hidden p-6 md:p-12"
           :class="[bannerSizeClass, showNewsPanel ? 'lg:col-span-8' : 'lg:col-span-12', heroImage ? 'bg-neutral-900' : 'bg-background']"
           @touchstart="onBannerTouchStart"
           @touchend="onBannerTouchEnd"
@@ -49,7 +49,7 @@
           </div>
         </div>
 
-        <aside v-if="showNewsPanel && leadPost" class="theme-float hidden flex-col overflow-hidden rounded-[28px] bg-card p-5 pb-3 lg:col-span-4 lg:flex lg:h-80">
+        <aside v-if="showNewsPanel && leadPost" class="page-in theme-float hidden flex-col overflow-hidden rounded-[28px] bg-card p-5 pb-3 lg:col-span-4 lg:flex lg:h-80">
           <h2 class="flex items-center justify-between gap-3 px-1 text-[17px] font-bold">
             {{ t('home.latest.title') }}
             <span class="flex gap-1.5">
@@ -118,7 +118,7 @@
           </div>
         </div>
 
-        <div v-if="posts.length > 0" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div v-if="posts.length > 0" class="stagger-in grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           <article
             v-for="post in posts"
             :key="post.id"
