@@ -30,7 +30,7 @@
 
             <!-- 骨架 -->
             <div v-if="listLoading" class="space-y-2.5">
-              <div v-for="i in 8" :key="i" class="h-[76px] rounded-lg border bg-card"></div>
+              <div v-for="i in 8" :key="i" class="h-[76px] rounded-lg border bg-card theme-skeleton"></div>
             </div>
 
             <!-- 分组列表 -->
@@ -110,7 +110,7 @@
         </div>
 
         <div v-if="productsLoading" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
-          <div v-for="i in 6" :key="i" class="h-[280px] rounded-lg border bg-card"></div>
+          <div v-for="i in 6" :key="i" class="h-[280px] rounded-lg border bg-card theme-skeleton"></div>
         </div>
         <div v-else-if="products.length" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
           <VaultProductCard

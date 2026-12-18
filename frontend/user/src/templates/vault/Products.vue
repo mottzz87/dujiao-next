@@ -35,7 +35,7 @@
       <!-- 商品区 -->
       <section>
         <div v-if="loading" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
-          <div v-for="i in 6" :key="i" class="h-[280px] rounded-lg border bg-card"></div>
+          <div v-for="i in 6" :key="i" class="h-[280px] rounded-lg border bg-card theme-skeleton"></div>
         </div>
 
         <template v-else-if="products.length">

@@ -96,7 +96,7 @@ import { isResellerSiteSeoConfigured } from '../../utils/resellerSiteConfig'
 
 const { t } = useI18n()
 const { snapshot: profileSnapshot, load: loadProfile } = useResellerProfile()
-const loading = ref(false)
+const loading = ref(true)
 const siteSnapshot = ref<ResellerSiteConfigSnapshotData | null>(null)
 
 const isActiveVerifiedDomain = (domain: ResellerDomainData) =>

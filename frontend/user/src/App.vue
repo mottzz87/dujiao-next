@@ -42,6 +42,14 @@
       </template>
     </template>
 
+    <div
+      v-if="!shellReady"
+      class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-[#F2EEE5]/55 backdrop-blur-[6px] dark:bg-[#252522]/55"
+      aria-hidden="true"
+    >
+      <div class="h-[30px] w-[30px] animate-spin rounded-full border-2 border-border border-t-[#B64F3D]"></div>
+    </div>
+
     <Toast />
     <ConfirmDialog />
   </div>
@@ -85,11 +93,11 @@ watch(() => appStore.config?.storefront_template, (value) => rememberTemplate(va
 <style>
 .page-fade-enter-active,
 .page-fade-leave-active {
-  transition: opacity 250ms ease, transform 250ms ease;
+  transition: opacity 250ms ease;
 }
 
-.page-fade-enter-from { opacity: 0; transform: translateY(8px); }
-.page-fade-leave-to { opacity: 0; transform: translateY(4px); }
+.page-fade-enter-from { opacity: 0; }
+.page-fade-leave-to { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .page-fade-enter-active, .page-fade-leave-active { transition: none; }
 }

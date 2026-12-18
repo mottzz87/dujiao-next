@@ -183,7 +183,7 @@ withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
 const { t, locale } = useI18n()
 
-const loading = ref(false)
+const loading = ref(true)
 const detailLoading = ref(false)
 const saving = ref(false)
 const rows = ref<ResellerProductSettingDetailData[]>([])

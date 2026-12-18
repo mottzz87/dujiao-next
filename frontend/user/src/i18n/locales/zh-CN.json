@@ -131,7 +131,9 @@
     "terms": "服务条款",
     "privacy": "隐私政策",
     "email": "邮箱",
-    "supportUrl": "在线客服"
+    "supportUrl": "在线客服",
+    "tagline": "账号与数字商品，付款后自动发货。",
+    "friendLinks": "友情链接"
   },
   "notFoundPage": {
     "title": "页面不存在",

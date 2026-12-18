@@ -15,8 +15,8 @@
 
     <!-- Loading -->
     <div v-if="loading" class="rounded-xl border bg-card p-[22px]">
-      <div class="mb-4 h-5 w-[35%] rounded bg-secondary"></div>
-      <div class="h-[200px] rounded-md bg-secondary"></div>
+      <div class="mb-4 h-5 w-[35%] rounded bg-secondary theme-skeleton"></div>
+      <div class="h-[200px] rounded-md bg-secondary theme-skeleton"></div>
     </div>
 
     <!-- 不存在 -->

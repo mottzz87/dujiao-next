@@ -17,10 +17,10 @@ export type ResellerFinanceListParams = {
 }
 
 export const useResellerFinance = () => {
-  const dashboardLoading = ref(false)
-  const balanceLoading = ref(false)
-  const ledgerLoading = ref(false)
-  const withdrawsLoading = ref(false)
+  const dashboardLoading = ref(true)
+  const balanceLoading = ref(true)
+  const ledgerLoading = ref(true)
+  const withdrawsLoading = ref(true)
   const submittingWithdraw = ref(false)
   const dashboard = ref<ResellerDashboardData | null>(null)
   const balances = ref<ResellerBalanceData[]>([])

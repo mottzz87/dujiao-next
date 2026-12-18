@@ -2,7 +2,7 @@
   <div class="mx-auto w-full max-w-[1180px] px-6 pb-6">
     <!-- Loading -->
     <div v-if="loading" class="grid gap-11 py-2.5 lg:grid-cols-2">
-      <div class="h-[380px] rounded-xl bg-[linear-gradient(135deg,#3a3950,var(--ink))] opacity-50"></div>
+      <div class="h-[380px] rounded-xl bg-[linear-gradient(135deg,#3a3950,var(--ink))] opacity-50 theme-skeleton"></div>
       <div class="grid content-start gap-4 pt-2">
         <div class="h-7 w-3/5 rounded-md border bg-card"></div>
         <div class="h-12 w-2/5 rounded-md border bg-card"></div>

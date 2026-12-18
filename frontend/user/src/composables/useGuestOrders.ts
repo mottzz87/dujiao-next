@@ -12,11 +12,13 @@ import { clearGuestOrderAuth, loadGuestOrderAuth, saveGuestOrderAuth } from '../
 export function useGuestOrders() {
   const { t } = useI18n()
 
-  const savedAuth = ref<{ email: string; order_password: string }>({ email: '', order_password: '' })
-  const email = ref('')
-  const orderPassword = ref('')
+  const initialAuth = loadGuestOrderAuth()
+  const savedAuth = ref<{ email: string; order_password: string }>(initialAuth)
+  const email = ref(initialAuth.email)
+  const orderPassword = ref(initialAuth.order_password)
   const orderNo = ref('')
-  const loading = ref(false)
+  // 有已保存凭据时会进页面自动查询，初始即 loading，避免「无订单」空状态闪现
+  const loading = ref(Boolean(initialAuth.email || initialAuth.order_password))
   const error = ref('')
   const orders = ref<any[]>([])
   const pagination = ref({

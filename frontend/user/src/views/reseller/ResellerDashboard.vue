@@ -268,7 +268,7 @@ const { loading: profileLoading, snapshot: profileSnapshot, state: profileState,
 const finance = useResellerFinance()
 const { dashboardLoading, dashboard, balances, loadDashboard, loadBalances } = finance
 const { loading: ordersLoading, rows: recentOrders, stats, load: loadOrders, loadStats } = useResellerOrders()
-const setupLoading = ref(false)
+const setupLoading = ref(true)
 const siteSnapshot = ref<ResellerSiteConfigSnapshotData | null>(null)
 const configuredProductCount = ref(0)
 

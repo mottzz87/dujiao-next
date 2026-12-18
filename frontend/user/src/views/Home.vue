@@ -131,7 +131,7 @@
             <div class="mt-auto pt-4"><span class="theme-pill-link group-hover:bg-foreground group-hover:text-background">{{ t('blog.readMore') }}<ChevronRight class="h-3.5 w-3.5" aria-hidden="true" /></span></div>
           </article>
         </div>
-        <div v-else class="rounded-2xl border border-dashed py-12 text-center text-muted-foreground">
+        <div v-else-if="!postsLoading" class="rounded-2xl border border-dashed py-12 text-center text-muted-foreground">
           {{ t('blog.empty') }}
         </div>
       </div>
@@ -177,6 +177,7 @@ const isListMode = computed(() => templateMode.value === 'list')
 
 // ==================== Shared State ====================
 const posts = ref<any[]>([])
+const postsLoading = ref(true)
 
 const { shouldShow } = useAnnouncement()
 const activeAnnouncement = ref<HomeAnnouncement | null>(null)
@@ -233,7 +234,7 @@ const goToPost = (slug: string) => {
 }
 
 const loadLatestPosts = async () => {
-  if (!latestSectionVisible.value) return
+  if (!latestSectionVisible.value) { postsLoading.value = false; return }
   try {
     const params: Record<string, unknown> = { page: 1, page_size: 4 }
     if (blogEnabled.value && !noticeEnabled.value) params.type = 'blog'
@@ -242,6 +243,8 @@ const loadLatestPosts = async () => {
     posts.value = response.data.data || []
   } catch (error) {
     console.error('Failed to load posts:', error)
+  } finally {
+    postsLoading.value = false
   }
 }
 

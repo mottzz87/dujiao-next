@@ -230,6 +230,7 @@ export function useProductList(options: UseProductListOptions = {}) {
 
   watch(selectedCategory, () => {
     if (initializing) return
+    loading.value = true
     currentPage.value = 1
     syncExpandedCategoryState()
     debouncedLoadProducts()

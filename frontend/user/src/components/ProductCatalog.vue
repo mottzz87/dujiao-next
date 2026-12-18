@@ -59,7 +59,7 @@
                 :key="child.id"
                 type="button"
                 class="h-8 truncate rounded-lg px-2.5 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-                :class="selectedCategory === child.id ? 'bg-secondary font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'"
+                :class="selectedCategory === child.id ? 'bg-secondary font-medium text-foreground' : 'font-medium text-muted-foreground hover:text-foreground'"
                 :aria-pressed="selectedCategory === child.id"
                 @click="pickCategory(child.id)"
               >
@@ -70,7 +70,7 @@
         </nav>
       </aside>
 
-      <div class="min-w-0 flex-1 pt-4 lg:pt-0">
+      <div class="list-min-h min-w-0 flex-1 pt-4 lg:pt-0">
         <div v-if="showSkeleton" :class="isList ? 'theme-float rounded-[22px] bg-card p-2 md:p-3' : gridClass" aria-hidden="true">
           <template v-if="isList">
             <div v-for="i in 4" :key="i" class="flex items-center gap-3 px-2 py-2 md:px-3">
@@ -255,15 +255,8 @@ const {
 })
 
 const groups = useProductListGroups(products, categoryMap)
-// 骨架延迟 350ms 才出现：刷新/进路由数据通常很快回来，避免整行骨架闪一下
-const showSkeleton = ref(false)
-let skeletonTimer: ReturnType<typeof setTimeout> | undefined
-watch(() => loading.value && groups.value.length === 0, (pending) => {
-  clearTimeout(skeletonTimer)
-  if (pending) skeletonTimer = setTimeout(() => { showSkeleton.value = true }, 350)
-  else showSkeleton.value = false
-}, { immediate: true })
-onUnmounted(() => clearTimeout(skeletonTimer))
+// 初始/无数据时必须是 loading 态（毛玻璃+转圈），数据回来才判定空状态，避免「无商品」闪现
+const showSkeleton = computed(() => loading.value && groups.value.length === 0)
 
 // 大屏左侧有分类栏，网格比通栏时少一列
 const isList = computed(() => props.layout === 'list')

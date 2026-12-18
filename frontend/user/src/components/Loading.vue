@@ -1,7 +1,11 @@
 <template>
   <transition name="fade">
-    <div v-if="loading" class="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center" aria-hidden="true">
-      <div class="h-[26px] w-[26px] animate-spin rounded-full border-2 border-border border-t-[#B64F3D]"></div>
+    <div
+      v-if="loading"
+      class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-[#F2EEE5]/55 backdrop-blur-[6px] dark:bg-[#252522]/55"
+      aria-hidden="true"
+    >
+      <div class="h-[30px] w-[30px] animate-spin rounded-full border-2 border-border border-t-[#B64F3D]"></div>
     </div>
   </transition>
 </template>

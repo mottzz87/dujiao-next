@@ -13,7 +13,7 @@
 
     <!-- Loading -->
     <div v-if="loading" class="grid gap-5 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
-      <div v-for="i in 3" :key="i" class="h-[280px] rounded-xl border bg-card opacity-50"></div>
+      <div v-for="i in 3" :key="i" class="h-[280px] rounded-xl border bg-card opacity-50 theme-skeleton"></div>
     </div>
 
     <!-- Posts -->

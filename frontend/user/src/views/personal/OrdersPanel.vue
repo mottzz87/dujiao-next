@@ -373,7 +373,7 @@ const statusLabel = (status: string) => orderStatusLabel(t, status)
 const statusVariant = (status: string) => orderStatusVariant(status)
 
 // ========== 充值订单 ==========
-const rechargeLoading = ref(false)
+const rechargeLoading = ref(true)
 const rechargeLoaded = ref(false)
 const rechargeOrders = ref<any[]>([])
 const rechargePagination = ref({ page: 1, page_size: 20, total: 0, total_page: 1 })

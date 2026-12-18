@@ -131,7 +131,9 @@
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
     "email": "Email",
-    "supportUrl": "Support"
+    "supportUrl": "Support",
+    "tagline": "Accounts & digital goods, delivered automatically after payment.",
+    "friendLinks": "Links"
   },
   "notFoundPage": {
     "title": "Page Not Found",

@@ -383,12 +383,22 @@ html[data-telegram-mini-app="true"] body {
   /* 骨架屏已去掉：占位块不可见，加载只显示轻量小转圈，内容回来错峰淡入 */
   .theme-skeleton { background: transparent !important; animation: none !important; visibility: hidden; }
   *:has(> .theme-skeleton) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+  /* loading 统一形态：半透明和纸色毛玻璃遮罩 + 居中朱红小转圈，无文字 */
+  main:has(.theme-skeleton)::before {
+    content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+    background: rgba(242, 238, 229, 0.55);
+    backdrop-filter: blur(6px) saturate(1.05);
+    -webkit-backdrop-filter: blur(6px) saturate(1.05);
+    animation: theme-fade-in 0.25s ease both;
+  }
+  .dark main:has(.theme-skeleton)::before { background: rgba(37, 37, 34, 0.55); }
   main:has(.theme-skeleton)::after {
-    content: ""; position: fixed; top: 88px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+    content: ""; position: fixed; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px;
     border-radius: 50%; border: 2px solid var(--ui-border); border-top-color: #B64F3D;
-    animation: theme-spin 0.8s linear infinite; z-index: 40; pointer-events: none;
+    animation: theme-spin 0.8s linear infinite; z-index: 41; pointer-events: none;
   }
   @keyframes theme-spin { to { transform: rotate(360deg); } }
+  @keyframes theme-fade-in { from { opacity: 0; } }
 
   /* Animation classes */
   /* 无边框浮起的表面：亮色靠柔和阴影，暗色靠一圈细描边 */
@@ -413,7 +423,9 @@ html[data-telegram-mini-app="true"] body {
   /* 切换分类时旧列表保留并柔和淡出，数据回来再替换 */
   .catalog-list {
     transition: opacity 0.25s ease;
+    overflow-anchor: none;
   }
+  .catalog-aside { scrollbar-gutter: stable; }
   .catalog-list.is-switching {
     opacity: 0.45;
     pointer-events: none;

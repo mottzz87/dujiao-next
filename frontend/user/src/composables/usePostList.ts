@@ -80,12 +80,14 @@ export function usePostList(
   const changePage = (page: number) => {
     if (page < 1 || page > totalPages.value) return
     currentPage.value = page
+    loading.value = true
     debouncedLoadPosts()
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   watch(searchKeyword, () => {
     currentPage.value = 1
+    loading.value = true
     debouncedLoadPosts()
   })
 

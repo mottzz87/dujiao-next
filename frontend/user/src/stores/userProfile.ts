@@ -45,8 +45,8 @@ export const useUserProfileStore = defineStore('user-profile', () => {
 
     const loadingProfile = ref(false)
     const savingProfile = ref(false)
-    const loadingOrders = ref(false)
-    const loadingLoginLogs = ref(false)
+    const loadingOrders = ref(true)
+    const loadingLoginLogs = ref(true)
     const loadingTelegramBinding = ref(false)
     const bindingTelegram = ref(false)
     const unbindingTelegram = ref(false)

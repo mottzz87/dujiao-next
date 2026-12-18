@@ -242,7 +242,7 @@ import { formatResellerConsoleDate } from '../../utils/resellerConsole'
 import { getResellerDomainStatusKey } from '../../utils/resellerManagement'
 
 const { t } = useI18n()
-const loading = ref(false)
+const loading = ref(true)
 const submitting = ref(false)
 const snapshot = ref<ResellerManagementSnapshotData | null>(null)
 const alert = ref<PageAlert | null>(null)

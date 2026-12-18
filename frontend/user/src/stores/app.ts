@@ -13,7 +13,7 @@ export const useAppStore = defineStore('app', () => {
     // UI 语言（vue-i18n）与商品多语言取值（appStore.locale）不一致
     const locale = ref(detectLocale())
     const config = ref<any>(null)
-    const loading = ref(false)
+    const loading = ref(true)
     // 服务器与客户端的时间偏移量（毫秒），serverTime = clientTime + offset
     const serverTimeOffset = ref(0)
     const siteIconHref = computed(() => {
@@ -72,6 +72,7 @@ export const useAppStore = defineStore('app', () => {
     // 加载全局配置
     const loadConfig = async (force = false) => {
         if (config.value && !force) {
+            loading.value = false
             applySEO()
             applyCustomScripts(config.value?.scripts)
             return

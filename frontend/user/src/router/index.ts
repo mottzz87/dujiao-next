@@ -112,8 +112,9 @@ const router = createRouter({
             }
             return savedPosition
         }
-        // 列表页内翻页/搜索只改 query，滚动由 useProductList 决定（首页要停在商品区而不是横幅）
-        if (isListRoute && to.path === from.path) {
+        // 列表页内翻页/搜索/切换分类（路径会变）都不动滚动位置，避免列表抖动跳位
+        const fromListRoute = ['home', 'products', 'category-products'].includes(String(from.name))
+        if (isListRoute && fromListRoute) {
             return false
         }
         if (to.hash) {

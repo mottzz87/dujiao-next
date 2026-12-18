@@ -131,7 +131,9 @@
     "terms": "服務條款",
     "privacy": "隱私政策",
     "email": "信箱",
-    "supportUrl": "線上客服"
+    "supportUrl": "線上客服",
+    "tagline": "帳號與數位商品，付款後自動發貨。",
+    "friendLinks": "友情連結"
   },
   "notFoundPage": {
     "title": "頁面不存在",

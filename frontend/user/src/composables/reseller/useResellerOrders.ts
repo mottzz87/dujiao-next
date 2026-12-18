@@ -8,8 +8,8 @@ import {
 } from '../../api'
 
 export const useResellerOrders = () => {
-  const loading = ref(false)
-  const detailLoading = ref(false)
+  const loading = ref(true)
+  const detailLoading = ref(true)
   const error = ref('')
   const detailError = ref('')
   const rows = ref<ResellerOrderData[]>([])

@@ -2,9 +2,9 @@
   <div class="mx-auto w-full max-w-[860px] px-6 pb-10 pt-2">
     <!-- Loading -->
     <div v-if="loading" class="grid gap-4 pt-6">
-      <div class="h-6 w-2/5 rounded-md border bg-card"></div>
-      <div class="h-11 w-3/4 rounded-md border bg-card"></div>
-      <div class="h-80 rounded-xl border bg-card"></div>
+      <div class="h-6 w-2/5 rounded-md border bg-card theme-skeleton"></div>
+      <div class="h-11 w-3/4 rounded-md border bg-card theme-skeleton"></div>
+      <div class="h-80 rounded-xl border bg-card theme-skeleton"></div>
     </div>
 
     <!-- Post -->
