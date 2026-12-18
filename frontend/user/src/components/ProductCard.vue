@@ -70,7 +70,7 @@
 
     <button
       type="button"
-      class="prow-buy inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-foreground text-[13px] font-semibold text-background disabled:pointer-events-none disabled:bg-secondary disabled:text-muted-foreground max-md:w-9"
+      class="prow-buy inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary text-[13px] font-semibold text-white hover:bg-primary-hover disabled:pointer-events-none disabled:bg-secondary disabled:text-muted-foreground max-md:w-9"
       :aria-label="t('products.quickBuyAria')"
       :disabled="soldOut"
       @click.stop="$emit('quickBuy', product)"
@@ -84,7 +84,7 @@
   <!-- 无边框卡片：浅色托盘上浮着一块封面。lead 为分类首位的大卡 -->
   <article
     v-else
-    class="pcard theme-float group relative flex h-full cursor-pointer flex-col rounded-[22px] bg-card p-1.5 text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    class="pcard theme-float group relative flex h-full cursor-pointer flex-col rounded-[16px] border bg-card p-1.5 text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     :class="[lead && 'col-span-2 max-md:flex-row md:row-span-2 md:p-2', soldOut && 'opacity-60']"
     :style="{ '--h': hue }"
     role="link"
@@ -157,7 +157,7 @@
         <button
           v-if="lead"
           type="button"
-          class="h-8 shrink-0 whitespace-nowrap rounded-full bg-foreground px-3 text-[13px] font-semibold text-background transition-opacity hover:opacity-85 disabled:opacity-40 md:h-10 md:px-5 md:text-sm"
+          class="h-9 shrink-0 whitespace-nowrap rounded-full bg-primary px-5 text-[13px] font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-40 md:h-10 md:px-5 md:text-sm"
           :disabled="soldOut"
           @click.stop="$emit('quickBuy', product)"
           @keydown.enter.stop
@@ -167,7 +167,7 @@
         <button
           v-else
           type="button"
-          class="pcard-cart grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-secondary text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none"
+          class="pcard-cart grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary text-white transition-colors hover:bg-primary-hover disabled:pointer-events-none"
           :aria-label="t('products.quickBuyAria')"
           :disabled="soldOut"
           @click.stop="$emit('quickBuy', product)"

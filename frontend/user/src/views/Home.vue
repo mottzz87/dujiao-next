@@ -6,8 +6,8 @@
         <div v-if="bannerLoading" class="theme-skeleton" :class="[bannerSizeClass, showNewsPanel ? 'lg:col-span-8' : 'lg:col-span-12']"></div>
         <div
           v-else
-          class="relative isolate flex flex-col justify-end overflow-hidden bg-neutral-900 p-5 md:p-9"
-          :class="[bannerSizeClass, showNewsPanel ? 'lg:col-span-8' : 'lg:col-span-12']"
+          class="relative isolate flex flex-col justify-end overflow-hidden p-6 md:p-12"
+          :class="[bannerSizeClass, showNewsPanel ? 'lg:col-span-8' : 'lg:col-span-12', heroImage ? 'bg-neutral-900' : 'bg-background']"
           @touchstart="onBannerTouchStart"
           @touchend="onBannerTouchEnd"
         >
@@ -15,13 +15,14 @@
             <img v-if="heroImage" :src="heroImage" :key="heroImage" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
           </Transition>
           <!-- 只压暗文字所在的左下角，图片其余部分保持原色 -->
-          <div class="absolute inset-0 -z-10 bg-gradient-to-tr from-black/65 via-black/20 to-transparent"></div>
+          <div v-if="heroImage" class="absolute inset-0 -z-10 bg-gradient-to-tr from-black/65 via-black/20 to-transparent"></div>
 
-          <h1 class="hero-title line-clamp-2 max-w-[16em] text-2xl font-bold text-white md:text-[40px]">{{ heroTitle }}</h1>
-          <p class="mt-2.5 hidden max-w-xl truncate text-[15px] text-white/80 md:block">{{ heroSubtitle }}</p>
+          <p class="mb-3 text-xs font-medium tracking-[0.35em] text-primary">{{ heroBadge }}</p>
+          <h1 class="hero-title line-clamp-2 max-w-[16em] text-3xl font-bold md:text-[44px]" :class="heroImage ? 'text-white' : 'text-foreground'">{{ heroTitle }}</h1>
+          <p class="mt-3 hidden max-w-xl text-[15px] leading-relaxed md:block" :class="heroImage ? 'text-white/80' : 'text-muted-foreground'">{{ heroSubtitle }}</p>
           <button
             type="button"
-            class="mt-3.5 h-9 w-fit rounded-full bg-neutral-50 px-4 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:mt-5 md:h-10 md:px-5"
+            class="mt-4 h-10 w-fit rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:mt-6 md:h-11"
             @click="goToHeroLink"
           >
             {{ heroPrimaryButtonText }}
@@ -189,6 +190,7 @@ const {
   bannerCount,
   showHeroSection,
   heroImage,
+  heroBadge,
   heroTitle,
   heroSubtitle,
   heroPrimaryButtonText,

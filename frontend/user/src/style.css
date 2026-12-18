@@ -78,34 +78,34 @@
 }
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  --ui-bg-page: #f5f5f7;
-  --ui-bg-elevated: #ffffff;
-  --ui-bg-soft: #f2f2f4;
-  --ui-bg-muted: #ececf0;
-  --ui-bg-overlay: rgba(255, 255, 255, 0.8);
-  --ui-bg-overlay-strong: rgba(255, 255, 255, 0.92);
-  --ui-text-primary: #1d1d1f;
-  --ui-text-secondary: #424245;
-  --ui-text-muted: #6e6e73;
+  --ui-bg-page: #F2EEE5;
+  --ui-bg-elevated: #FFFFFF;
+  --ui-bg-soft: #EDE7D8;
+  --ui-bg-muted: #E3DCCB;
+  --ui-bg-overlay: rgba(242,238,229,0.82);
+  --ui-bg-overlay-strong: rgba(242,238,229,0.94);
+  --ui-text-primary: #252522;
+  --ui-text-secondary: #4A463C;
+  --ui-text-muted: #6F6759;
   --ui-text-on-accent: #ffffff;
-  --ui-border: rgba(0, 0, 0, 0.12);
-  --ui-border-strong: rgba(0, 0, 0, 0.2);
-  --ui-accent: #0071e3;
-  --ui-accent-hover: #0067d2;
-  --ui-accent-soft: rgba(0, 113, 227, 0.14);
-  --ui-success: #2f8f6f;
-  --ui-success-soft: rgba(47, 143, 111, 0.14);
+  --ui-border: rgba(37,37,34,0.14);
+  --ui-border-strong: rgba(37,37,34,0.26);
+  --ui-accent: #B64F3D;
+  --ui-accent-hover: #A84836;
+  --ui-accent-soft: rgba(182,79,61,0.12);
+  --ui-success: #5C6D59;
+  --ui-success-soft: rgba(113,129,109,0.16);
   --ui-warning: #b06b00;
   --ui-warning-soft: rgba(176, 107, 0, 0.15);
   --ui-danger: #c9342f;
   --ui-danger-soft: rgba(201, 52, 47, 0.15);
-  --ui-info: #0a84ff;
-  --ui-info-soft: rgba(10, 132, 255, 0.14);
-  --ui-focus-ring: rgba(0, 113, 227, 0.22);
+  --ui-info: #71816D;
+  --ui-info-soft: rgba(113,129,109,0.14);
+  --ui-focus-ring: rgba(182,79,61,0.28);
   --ui-radius-sm: 0.5rem;
   --ui-radius-md: 0.75rem;
   --ui-radius-lg: 1rem;
@@ -120,14 +120,14 @@
   --ui-leading-body: 1.62;
 
   /* Warm accent colors */
-  --ui-accent-warm: #d97706;
-  --ui-accent-warm-hover: #b45309;
-  --ui-accent-warm-soft: rgba(217, 119, 6, 0.14);
+  --ui-accent-warm: #B64F3D;
+  --ui-accent-warm-hover: #8F382E;
+  --ui-accent-warm-soft: rgba(182,79,61,0.12);
 
   /* Price tokens */
-  --ui-price-primary: #1d1d1f;
-  --ui-price-promotion: #dc2626;
-  --ui-price-original: #6e6e73;
+  --ui-price-primary: #252522;
+  --ui-price-promotion: #B64F3D;
+  --ui-price-original: #6F6759;
 
   /* Animation durations */
   --ui-duration-fast: 150ms;
@@ -163,30 +163,30 @@
 }
 
 .dark {
-  --ui-bg-page: #000000;
-  --ui-bg-elevated: #1c1c1e;
-  --ui-bg-soft: #2c2c2e;
-  --ui-bg-muted: #242426;
-  --ui-bg-overlay: rgba(28, 28, 30, 0.78);
-  --ui-bg-overlay-strong: rgba(28, 28, 30, 0.9);
-  --ui-text-primary: #f5f5f7;
-  --ui-text-secondary: #d2d2d7;
-  --ui-text-muted: #8e8e93;
-  --ui-text-on-accent: #f5f5f7;
-  --ui-border: rgba(255, 255, 255, 0.14);
-  --ui-border-strong: rgba(255, 255, 255, 0.24);
-  --ui-accent: #0a84ff;
-  --ui-accent-hover: #409cff;
-  --ui-accent-soft: rgba(10, 132, 255, 0.24);
-  --ui-success: #30d158;
-  --ui-success-soft: rgba(48, 209, 88, 0.22);
+  --ui-bg-page: #252522;
+  --ui-bg-elevated: #302F2B;
+  --ui-bg-soft: #3A3833;
+  --ui-bg-muted: #33322E;
+  --ui-bg-overlay: rgba(37,37,34,0.8);
+  --ui-bg-overlay-strong: rgba(37,37,34,0.92);
+  --ui-text-primary: #F2EEE5;
+  --ui-text-secondary: #D8D0BD;
+  --ui-text-muted: #A79E8A;
+  --ui-text-on-accent: #FFFFFF;
+  --ui-border: rgba(242,238,229,0.14);
+  --ui-border-strong: rgba(242,238,229,0.26);
+  --ui-accent: #8F382E;
+  --ui-accent-hover: #B64F3D;
+  --ui-accent-soft: rgba(182,79,61,0.26);
+  --ui-success: #9DB098;
+  --ui-success-soft: rgba(113,129,109,0.28);
   --ui-warning: #ffd60a;
   --ui-warning-soft: rgba(255, 214, 10, 0.24);
   --ui-danger: #ff453a;
   --ui-danger-soft: rgba(255, 69, 58, 0.24);
-  --ui-info: #64d2ff;
-  --ui-info-soft: rgba(100, 210, 255, 0.24);
-  --ui-focus-ring: rgba(10, 132, 255, 0.32);
+  --ui-info: #9DB098;
+  --ui-info-soft: rgba(113,129,109,0.24);
+  --ui-focus-ring: rgba(182,79,61,0.4);
   --ui-shadow-1: 0 14px 30px -22px rgba(0, 0, 0, 0.72);
   --ui-shadow-2: 0 24px 48px -28px rgba(0, 0, 0, 0.78);
   --ui-shadow-3: 0 36px 76px -34px rgba(0, 0, 0, 0.84);
@@ -194,14 +194,14 @@
   --ui-shadow-card: 0 30px 70px -34px rgba(0, 0, 0, 0.88);
 
   /* Warm accent colors (dark) */
-  --ui-accent-warm: #fbbf24;
-  --ui-accent-warm-hover: #f59e0b;
-  --ui-accent-warm-soft: rgba(251, 191, 36, 0.22);
+  --ui-accent-warm: #C96A55;
+  --ui-accent-warm-hover: #B64F3D;
+  --ui-accent-warm-soft: rgba(182,79,61,0.26);
 
   /* Price tokens (dark) */
-  --ui-price-primary: #f5f5f7;
-  --ui-price-promotion: #f87171;
-  --ui-price-original: #8e8e93;
+  --ui-price-primary: #F2EEE5;
+  --ui-price-promotion: #E08A76;
+  --ui-price-original: #A79E8A;
 }
 
 html {
@@ -279,33 +279,27 @@ html[data-telegram-mini-app="true"] body {
   }
 
   .theme-wordmark {
-    @apply inline-flex items-center rounded-xl border px-3.5 sm:px-4;
+    @apply inline-flex items-center px-1;
     min-height: 2.5rem;
     max-width: min(56vw, 20rem);
-    background-color: color-mix(in oklab, var(--ui-bg-elevated) 90%, var(--ui-accent-soft) 10%);
-    border-color: color-mix(in oklab, var(--ui-accent) 22%, var(--ui-border));
-    box-shadow: var(--ui-shadow-1);
     color: var(--ui-text-primary);
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: color 0.2s ease;
   }
 
-  .theme-wordmark:hover {
-    color: var(--ui-accent-hover);
-    border-color: color-mix(in oklab, var(--ui-accent) 42%, transparent);
-    background-color: color-mix(in oklab, var(--ui-accent-soft) 72%, var(--ui-bg-elevated));
-  }
+  .theme-wordmark:hover { color: var(--ui-accent); }
 
   .theme-wordmark:focus-visible {
     outline: none;
     box-shadow: 0 0 0 3px var(--ui-focus-ring);
   }
 
+  .theme-wordmark-text::after { content: "."; color: var(--ui-accent); }
   .theme-wordmark-text {
     @apply block;
     min-width: 0;
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: -0.018em;
+    letter-spacing: 0.08em;
     line-height: 1;
     white-space: nowrap;
     overflow: hidden;
@@ -721,10 +715,7 @@ html[data-telegram-mini-app="true"] body {
 .reseller-console,
 body:not(.vault-tokens):not(.atelier-tokens) :is([role='dialog'], [role='alertdialog']) {
   /* @theme inline 下工具类直接引用 --ui-*，所以覆盖的是这一层 */
-  --ui-accent: var(--ui-text-primary);
-  --ui-accent-hover: var(--ui-text-primary);
-  --ui-accent-soft: color-mix(in srgb, var(--ui-text-primary) 10%, transparent);
-  --ui-text-on-accent: var(--ui-bg-page);
+  --ui-text-on-accent: #ffffff;
 }
 body:not(.vault-tokens):not(.atelier-tokens) :is([role='dialog'], [role='alertdialog']) {
   /* 上面 utilities 层用 !important 把 rounded-2xl/3xl 钉在这两个变量上，只能改变量 */
@@ -764,7 +755,7 @@ body:not(.vault-tokens):not(.atelier-tokens) :is([role='dialog'], [role='alertdi
 }
 /* 弹窗内的键盘焦点环不用浏览器默认蓝 */
 body:not(.vault-tokens):not(.atelier-tokens) :is([role='dialog'], [role='alertdialog']) :focus-visible {
-  outline: 2px solid var(--ui-text-primary);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 /* Toast：胶囊形、无描边；普通提示用墨色，成功 / 失败保留语义色 */
@@ -781,14 +772,12 @@ body:not(.vault-tokens):not(.atelier-tokens) .toast-item.bg-card {
 
 /* 默认模板的勾选框、开关选中态跟主按钮一样用墨色 */
 body:not(.vault-tokens):not(.atelier-tokens) :is([data-slot='checkbox'], [data-slot='switch']) {
-  --ui-accent: var(--ui-text-primary);
-  --ui-text-on-accent: var(--ui-bg-page);
+  --ui-text-on-accent: #ffffff;
 }
 
 /* 默认模板的主按钮统一为墨色胶囊，兜住没有单独写墨色类的 Button */
 body:not(.vault-tokens):not(.atelier-tokens) [data-slot='button'].bg-primary {
-  --ui-accent: var(--ui-text-primary);
-  --ui-text-on-accent: var(--ui-bg-page);
+  --ui-text-on-accent: #ffffff;
   --ui-radius-sm: 9999px;
   --ui-radius-md: 9999px;
   border-radius: 9999px;
