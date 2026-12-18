@@ -412,11 +412,10 @@ html[data-telegram-mini-app="true"] body {
 
   /* 切换分类时旧列表保留并柔和淡出，数据回来再替换 */
   .catalog-list {
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.25s ease;
   }
   .catalog-list.is-switching {
     opacity: 0.45;
-    transform: translateY(4px);
     pointer-events: none;
   }
 
@@ -433,13 +432,13 @@ html[data-telegram-mini-app="true"] body {
   .stagger-in > *:nth-child(8) { animation-delay: 315ms; }
   .stagger-in > *:nth-child(n+9) { animation-delay: 360ms; }
   /* 已有内容时刷新/翻页：保留旧内容柔和淡出，不闪骨架 */
-  .list-switching { transition: opacity 0.25s ease, transform 0.25s ease; }
+  .list-switching { transition: opacity 0.25s ease; }
   /* 页脚布局：页面根元素不再 min-h-screen 叠加顶栏内边距把页脚顶出视口；
      App 根 flex 列 + main flex-1 保证内容少时页脚贴视口底 */
   main .min-h-screen { min-height: 0; }
   /* 列表页容器最小高度：内容少时不骤缩、页脚不跳 */
   .list-min-h { min-height: min(46vh, 440px); transition: min-height 0.3s ease; }
-  .list-switching.is-switching { opacity: 0.45; transform: translateY(4px); pointer-events: none; }
+  .list-switching.is-switching { opacity: 0.45; pointer-events: none; }
 
   /* 弹窗入场：淡入 + 轻微上浮缩放 */
   [role="dialog"], [role="alertdialog"] { animation: dialog-in 0.3s var(--ui-ease-out) both; }
@@ -481,8 +480,8 @@ html[data-telegram-mini-app="true"] body {
 }
 
 @keyframes catalog-card-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes dialog-in {
@@ -492,7 +491,7 @@ html[data-telegram-mini-app="true"] body {
 
 @keyframes theme-slide-up {
   from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; }
 }
 
 @keyframes theme-bounce-in {

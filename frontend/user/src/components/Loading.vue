@@ -1,36 +1,7 @@
 <template>
   <transition name="fade">
-    <div v-if="loading"
-      class="fixed inset-0 z-50 flex items-center justify-center theme-overlay backdrop-blur-xl transition-all duration-500">
-      <div class="relative flex flex-col items-center gap-8">
-        <div class="relative w-20 h-20">
-          <div class="absolute inset-0 rounded-full border"></div>
-          <div
-            class="absolute inset-0 rounded-full border-2 border-transparent border-t-current animate-spin text-foreground">
-          </div>
-          <div
-            class="absolute inset-[10px] rounded-full bg-secondary border flex items-center justify-center">
-            <div
-              class="w-2 h-2 rounded-full bg-current text-muted-foreground">
-            </div>
-          </div>
-          <div
-            class="absolute inset-[-8px] rounded-full border border-transparent border-b-gray-300 dark:border-b-white/20 animate-spin-reverse">
-          </div>
-        </div>
-
-        <!-- Text -->
-        <div class="flex flex-col items-center gap-2">
-          <div class="text-xl font-bold tracking-[0.2em] text-foreground animate-pulse">
-            LOADING
-          </div>
-          <div class="flex gap-1 h-1">
-            <div class="w-1 h-1 bg-current text-muted-foreground rounded-full animate-bounce delay-100"></div>
-            <div class="w-1 h-1 bg-current text-muted-foreground rounded-full animate-bounce delay-200"></div>
-            <div class="w-1 h-1 bg-current text-muted-foreground rounded-full animate-bounce delay-300"></div>
-          </div>
-        </div>
-      </div>
+    <div v-if="loading" class="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center" aria-hidden="true">
+      <div class="h-[26px] w-[26px] animate-spin rounded-full border-2 border-border border-t-[#B64F3D]"></div>
     </div>
   </transition>
 </template>
@@ -44,37 +15,10 @@ defineProps<{
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
-
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-.animate-spin-reverse {
-  animation: spin-reverse 3s linear infinite;
-}
-
-@keyframes spin-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.delay-100 {
-  animation-delay: 0.1s;
-}
-
-.delay-200 {
-  animation-delay: 0.2s;
-}
-
-.delay-300 {
-  animation-delay: 0.3s;
 }
 </style>
