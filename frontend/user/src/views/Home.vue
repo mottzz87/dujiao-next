@@ -138,6 +138,13 @@
       </div>
     </section>
     </div>
+
+    <AnnouncementModal
+      v-if="activeAnnouncement"
+      :announcement="activeAnnouncement"
+      :visible="announcementVisible"
+      @update:visible="announcementVisible = $event"
+    />
   </div>
 </template>
 
@@ -154,6 +161,8 @@ import { useBannerCarousel } from '../composables/useBannerCarousel'
 import { usePageSeo } from '../composables/usePageSeo'
 import { useAppStore } from '../stores/app'
 import ProductCatalog from '../components/ProductCatalog.vue'
+import AnnouncementModal from '../components/AnnouncementModal.vue'
+import { useAnnouncement, type HomeAnnouncement } from '../composables/useAnnouncement'
 
 const router = useRouter()
 const { t } = useI18n()
@@ -171,6 +180,9 @@ const isListMode = computed(() => templateMode.value === 'list')
 const posts = ref<any[]>([])
 const postsLoading = ref(true)
 
+const { shouldShow } = useAnnouncement()
+const activeAnnouncement = ref<HomeAnnouncement | null>(null)
+const announcementVisible = ref(false)
 
 // ==================== Banner Carousel ====================
 const {
@@ -238,10 +250,18 @@ const loadLatestPosts = async () => {
 }
 
 // ==================== Lifecycle ====================
+const showAnnouncementIfNeeded = () => {
+  const announcement = appStore.config?.announcement as HomeAnnouncement | undefined
+  if (announcement && shouldShow(announcement)) {
+    activeAnnouncement.value = announcement
+    announcementVisible.value = true
+  }
+}
 
 onMounted(async () => {
   await appStore.loadConfig()
   await Promise.all([loadBanners(), loadLatestPosts()])
+  showAnnouncementIfNeeded()
 })
 
 onUnmounted(() => {
