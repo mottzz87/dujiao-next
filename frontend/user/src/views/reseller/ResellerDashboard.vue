@@ -412,7 +412,13 @@ const loadSetupState = async () => {
 
 const initialize = async () => {
   await loadProfile()
-  if (profileState.value.profileStatus !== 'active') return
+  if (profileState.value.profileStatus !== 'active') {
+    // 未开通分销时不请求经营数据，须清掉各区段初始 loading，否则工作台无限转圈、到不了开通引导。
+    dashboardLoading.value = false
+    ordersLoading.value = false
+    setupLoading.value = false
+    return
+  }
   await Promise.all([loadDashboard(), loadBalances(), loadStats(), loadOrders({ page: 1, page_size: 5 }), loadSetupState()])
   setupCollapsed.value = allSetupDone.value
 }
