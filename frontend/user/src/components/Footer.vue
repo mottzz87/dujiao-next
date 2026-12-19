@@ -17,6 +17,7 @@
 
       <!-- 中：版权 -->
       <div class="text-center text-xs text-muted-foreground/80">
+        <p class="mb-1.5 text-[10px] font-medium uppercase tracking-[0.32em] text-muted-foreground/70">{{ t('footer.brandMeaning') }}</p>
         &copy; {{ currentYear }} {{ brandSiteName }}. {{ t('footer.rights') }}
       </div>
 

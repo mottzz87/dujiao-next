@@ -8,6 +8,7 @@
           class="mt-2 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
           {{ heroSubtitle }}
         </p>
+        <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.32em] text-primary">{{ t('footer.brandMeaning') }}</p>
       </div>
 
       <div v-if="hasIntroduction || hasServices || hasContact" class="theme-float rounded-[22px] bg-card p-5 md:rounded-[28px] md:p-10">

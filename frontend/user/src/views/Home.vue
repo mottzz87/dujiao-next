@@ -20,6 +20,7 @@
           <p class="mb-3 text-xs font-medium tracking-[0.35em] text-primary">{{ heroBadge }}</p>
           <h1 class="hero-title line-clamp-2 max-w-[16em] text-3xl font-bold md:text-[44px]" :class="heroImage ? 'text-white' : 'text-foreground'">{{ heroTitle }}</h1>
           <p class="mt-3 hidden max-w-xl text-[15px] leading-relaxed md:block" :class="heroImage ? 'text-white/80' : 'text-muted-foreground'">{{ heroSubtitle }}</p>
+          <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.32em]" :class="heroImage ? 'text-white/70' : 'text-muted-foreground/80'">{{ t('footer.brandMeaning') }}</p>
           <button
             type="button"
             class="mt-4 h-10 w-fit rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:mt-6 md:h-11"
