@@ -65,6 +65,19 @@
               </label>
             </div>
 
+            <template v-else-if="isDateField(field)">
+              <Input
+                :model-value="getFieldValue(manualItem.itemKey, field.key)"
+                @update:model-value="updateFieldValue(manualItem.itemKey, field.key, $event)"
+                type="date"
+                :min="todayString"
+                class="h-10 bg-card"
+              />
+              <p v-if="getManualFieldPlaceholder(field)" class="text-xs font-semibold text-primary">
+                {{ getManualFieldPlaceholder(field) }}
+              </p>
+            </template>
+
             <Input
               v-else
               :model-value="getFieldValue(manualItem.itemKey, field.key)"
@@ -137,6 +150,19 @@ const manualItemTitle = (manualItem: ManualFormProduct) => {
   if (manualItem.skuCount <= 1) return productTitle
   return `${productTitle} (${t('checkout.manualFormAppliesToSkuCount', { count: manualItem.skuCount })})`
 }
+
+// 系统表单无 date 类型：日期字段（key 含 date 或标签含「日期」）在前端渲染原生日期选择器，只选日期不选时间
+const isDateField = (field: ManualFormField) => {
+  if (field.type !== 'text') return false
+  if (/(^|_)date(_|$)/.test(field.key)) return true
+  return Object.values(field.label || {}).some((text) => String(text).includes('日期'))
+}
+
+const todayString = (() => {
+  const now = new Date()
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+})()
 
 const getFieldValue = (itemKey: string, fieldKey: string) => {
   return props.modelValue[itemKey]?.[fieldKey] ?? ''
