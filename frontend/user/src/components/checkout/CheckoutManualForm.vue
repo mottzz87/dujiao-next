@@ -72,7 +72,7 @@
                 @keydown.prevent
                 @click="openDatePicker"
                 type="date"
-                :min="todayString"
+                :min="earliestDateString"
                 class="h-10 cursor-pointer bg-card"
               />
               <p v-if="getManualFieldPlaceholder(field)" class="text-xs font-semibold text-primary">
@@ -161,10 +161,21 @@ const isDateField = (field: ManualFormField) => {
   return Object.values(field.label || {}).some((text) => String(text).includes('日期'))
 }
 
-const todayString = (() => {
-  const now = new Date()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+// 预约按北京时间 22:00–23:00 处理：最早可选日期以 Asia/Shanghai 为准（不随买家时区漂移），
+// 北京时间 23:00 后当天时段已过，默认与 min 一起跳到次日
+const earliestDateString = (() => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date())
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value)
+  const date = new Date(Date.UTC(get('year'), get('month') - 1, get('day')))
+  if (get('hour') >= 23) date.setUTCDate(date.getUTCDate() + 1)
+  return date.toISOString().slice(0, 10)
 })()
 
 // 日期只能点选：点击整框打开日历，键盘输入已在模板 @keydown.prevent 拦截
@@ -190,7 +201,7 @@ const updateFieldValue = (itemKey: string, fieldKey: string, value: any) => {
   emit('update:modelValue', updated)
 }
 
-// 日期字段默认当天
+// 日期字段默认最早可选日期（北京时间 23:00 前为当天，之后为次日）
 watch(
   () => props.manualFormProducts,
   (items) => {
@@ -199,7 +210,7 @@ watch(
     for (const item of items) {
       for (const field of item.fields) {
         if (isDateField(field) && !updated[item.itemKey]?.[field.key]) {
-          updated[item.itemKey] = { ...updated[item.itemKey], [field.key]: todayString }
+          updated[item.itemKey] = { ...updated[item.itemKey], [field.key]: earliestDateString }
           changed = true
         }
       }
