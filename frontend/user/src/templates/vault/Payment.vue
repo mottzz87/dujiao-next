@@ -180,6 +180,7 @@
         <!-- 渠道选择 -->
         <section class="rounded-xl border bg-card p-[22px]">
           <h2 class="mb-3.5 text-lg font-bold">{{ t('payment.channelTitle') }}</h2>
+            <PaymentNoticeBanner />
           <div v-if="!configReady" class="text-[13px] text-muted-foreground">{{ t('common.loading') }}</div>
           <template v-else>
             <div v-if="showBalanceOption" class="mb-3 rounded-sm border bg-secondary p-3.5">
@@ -256,6 +257,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import PaymentAmountBreakdown from '../../components/payment/PaymentAmountBreakdown.vue'
 import PaymentChannelSelector from '../../components/payment/PaymentChannelSelector.vue'
+import PaymentNoticeBanner from '../../components/payment/PaymentNoticeBanner.vue'
 import VaultCheckoutSteps from './components/VaultCheckoutSteps.vue'
 import { usePayment } from '../../composables/usePayment'
 

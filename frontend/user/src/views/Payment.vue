@@ -312,6 +312,7 @@
 
           <div class="theme-float rounded-[22px] bg-card p-5 md:p-6">
             <h2 class="mb-4 text-[17px] font-bold">{{ t('payment.channelTitle') }}</h2>
+            <PaymentNoticeBanner />
             <div v-if="!configReady" class="text-sm text-muted-foreground">
               {{ t('common.loading') }}
             </div>
@@ -495,6 +496,7 @@ import { ChevronRight, Copy, ExternalLink } from 'lucide-vue-next'
 import { pageAlertVariant, pageAlertToneClass } from '../utils/alerts'
 import PaymentAmountBreakdown from '../components/payment/PaymentAmountBreakdown.vue'
 import PaymentChannelSelector from '../components/payment/PaymentChannelSelector.vue'
+import PaymentNoticeBanner from '../components/payment/PaymentNoticeBanner.vue'
 import EmptyState from '../components/EmptyState.vue'
 import CheckoutSteps from '../components/checkout/CheckoutSteps.vue'
 import { Input } from '@/components/ui/input'

@@ -297,6 +297,7 @@
 
           <section class="atelier-card rounded-[16px] bg-card p-5 md:p-6">
             <h2 class="mb-4 border-b pb-3 text-base font-bold tracking-[-0.015em]">{{ t('payment.channelTitle') }}</h2>
+            <PaymentNoticeBanner />
             <div v-if="!configReady" class="text-sm text-muted-foreground">{{ t('common.loading') }}</div>
             <template v-else>
               <div v-if="showBalanceOption" class="mb-4 rounded-[14px] border bg-background p-4">
@@ -452,6 +453,7 @@ import { ChevronRight, Copy, ExternalLink } from 'lucide-vue-next'
 import { pageAlertVariant, pageAlertToneClass } from '../../utils/alerts'
 import PaymentAmountBreakdown from '../../components/payment/PaymentAmountBreakdown.vue'
 import PaymentChannelSelector from '../../components/payment/PaymentChannelSelector.vue'
+import PaymentNoticeBanner from '../../components/payment/PaymentNoticeBanner.vue'
 import EmptyState from '../../components/EmptyState.vue'
 import AtelierCheckoutSteps from './components/AtelierCheckoutSteps.vue'
 import { Input } from '@/components/ui/input'
