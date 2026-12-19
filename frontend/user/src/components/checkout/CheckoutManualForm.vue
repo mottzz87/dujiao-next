@@ -69,9 +69,11 @@
               <Input
                 :model-value="getFieldValue(manualItem.itemKey, field.key)"
                 @update:model-value="updateFieldValue(manualItem.itemKey, field.key, $event)"
+                @keydown.prevent
+                @click="openDatePicker"
                 type="date"
                 :min="todayString"
-                class="h-10 bg-card"
+                class="h-10 cursor-pointer bg-card"
               />
               <p v-if="getManualFieldPlaceholder(field)" class="text-xs font-semibold text-primary">
                 {{ getManualFieldPlaceholder(field) }}
@@ -101,6 +103,7 @@
 </template>
 
 <script setup lang="ts">
+import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocalized } from '../../composables/useProduct'
 import { Input } from '@/components/ui/input'
@@ -164,6 +167,16 @@ const todayString = (() => {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 })()
 
+// 日期只能点选：点击整框打开日历，键盘输入已在模板 @keydown.prevent 拦截
+const openDatePicker = (event: MouseEvent) => {
+  const input = event.currentTarget as HTMLInputElement | null
+  try {
+    input?.showPicker?.()
+  } catch {
+    // 部分浏览器不支持 showPicker，点击原生控件本身仍可打开日历
+  }
+}
+
 const getFieldValue = (itemKey: string, fieldKey: string) => {
   return props.modelValue[itemKey]?.[fieldKey] ?? ''
 }
@@ -176,6 +189,25 @@ const updateFieldValue = (itemKey: string, fieldKey: string, value: any) => {
   updated[itemKey] = { ...updated[itemKey], [fieldKey]: value }
   emit('update:modelValue', updated)
 }
+
+// 日期字段默认当天
+watch(
+  () => props.manualFormProducts,
+  (items) => {
+    const updated = { ...props.modelValue }
+    let changed = false
+    for (const item of items) {
+      for (const field of item.fields) {
+        if (isDateField(field) && !updated[item.itemKey]?.[field.key]) {
+          updated[item.itemKey] = { ...updated[item.itemKey], [field.key]: todayString }
+          changed = true
+        }
+      }
+    }
+    if (changed) emit('update:modelValue', updated)
+  },
+  { immediate: true },
+)
 
 const isCheckboxChecked = (itemKey: string, fieldKey: string, option: string) => {
   const value = props.modelValue[itemKey]?.[fieldKey]
