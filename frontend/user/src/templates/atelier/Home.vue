@@ -157,13 +157,6 @@
         </section>
       </template>
     </AtelierCatalog>
-
-    <AnnouncementModal
-      v-if="activeAnnouncement"
-      :announcement="activeAnnouncement"
-      :visible="announcementVisible"
-      @update:visible="announcementVisible = $event"
-    />
   </div>
 </template>
 
@@ -179,9 +172,7 @@ import { useNavConfig } from '../../composables/useNavConfig'
 import { useFooterConfig } from '../../composables/useFooterConfig'
 import { usePageSeo } from '../../composables/usePageSeo'
 import { useAppStore } from '../../stores/app'
-import { useAnnouncement, type HomeAnnouncement } from '../../composables/useAnnouncement'
 import AtelierCatalog from './components/AtelierCatalog.vue'
-import AnnouncementModal from '../../components/AnnouncementModal.vue'
 
 const { t } = useI18n()
 const { getLocalizedText } = useLocalized()
@@ -193,9 +184,6 @@ const { brandSiteName } = useFooterConfig()
 const latestSectionVisible = computed(() => blogEnabled.value || noticeEnabled.value)
 
 const posts = ref<any[]>([])
-const { shouldShow } = useAnnouncement()
-const activeAnnouncement = ref<HomeAnnouncement | null>(null)
-const announcementVisible = ref(false)
 
 const {
   banners,
@@ -248,18 +236,10 @@ const loadLatestPosts = async () => {
   }
 }
 
-const showAnnouncementIfNeeded = () => {
-  const announcement = appStore.config?.announcement as HomeAnnouncement | undefined
-  if (announcement && shouldShow(announcement)) {
-    activeAnnouncement.value = announcement
-    announcementVisible.value = true
-  }
-}
 
 onMounted(async () => {
   await appStore.loadConfig()
   await Promise.all([loadBanners(), loadLatestPosts()])
-  showAnnouncementIfNeeded()
 })
 
 onUnmounted(() => {

@@ -195,6 +195,14 @@
         </Button>
       </aside>
     </div>
+    <CheckoutEmailMismatchDialog
+      v-if="emailMismatchConfirm"
+      :login-email="emailMismatchConfirm.loginEmail"
+      :register-email="emailMismatchConfirm.registerEmail"
+      @confirm="confirmEmailMismatch"
+      @cancel="cancelEmailMismatch"
+    />
+
   </div>
 </template>
 
@@ -206,6 +214,7 @@ import { Input } from '@/components/ui/input'
 import ImageCaptcha from '../../components/captcha/ImageCaptcha.vue'
 import TurnstileCaptcha from '../../components/captcha/TurnstileCaptcha.vue'
 import CheckoutManualForm from '../../components/checkout/CheckoutManualForm.vue'
+import CheckoutEmailMismatchDialog from '../../components/checkout/CheckoutEmailMismatchDialog.vue'
 import VaultCheckoutSteps from './components/VaultCheckoutSteps.vue'
 import { useCheckout } from '../../composables/useCheckout'
 
@@ -228,6 +237,7 @@ const {
   requiresOnlineChannel, paymentChannels, selectedChannelId, isChannelDisabledForAmount, channelAmountLimitHint,
   handleSelectChannel, formatChannelFeeRate, formatChannelFixedFee,
   submitting, canSubmit, handleSubmit,
+  emailMismatchConfirm, confirmEmailMismatch, cancelEmailMismatch,
 } = useCheckout()
 
 // 字符串模板 ref，逻辑在 composable 内，显式标记避免 noUnusedLocals 误报。

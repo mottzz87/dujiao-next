@@ -287,6 +287,14 @@
         </aside>
       </div>
     </div>
+    <CheckoutEmailMismatchDialog
+      v-if="emailMismatchConfirm"
+      :login-email="emailMismatchConfirm.loginEmail"
+      :register-email="emailMismatchConfirm.registerEmail"
+      @confirm="confirmEmailMismatch"
+      @cancel="cancelEmailMismatch"
+    />
+
   </div>
 </template>
 
@@ -298,6 +306,7 @@ import { pageAlertVariant, pageAlertToneClass } from '../../utils/alerts'
 import ImageCaptcha from '../../components/captcha/ImageCaptcha.vue'
 import TurnstileCaptcha from '../../components/captcha/TurnstileCaptcha.vue'
 import CheckoutManualForm from '../../components/checkout/CheckoutManualForm.vue'
+import CheckoutEmailMismatchDialog from '../../components/checkout/CheckoutEmailMismatchDialog.vue'
 import EmptyState from '../../components/EmptyState.vue'
 import SmartImage from '../../components/SmartImage.vue'
 import AtelierCheckoutSteps from './components/AtelierCheckoutSteps.vue'
@@ -327,6 +336,7 @@ const {
   requiresOnlineChannel, paymentChannels, selectedChannelId, isChannelDisabledForAmount, channelAmountLimitHint,
   handleSelectChannel, formatChannelFeeRate, formatChannelFixedFee,
   submitting, canSubmit, handleSubmit,
+  emailMismatchConfirm, confirmEmailMismatch, cancelEmailMismatch,
 } = useCheckout()
 
 const previewTotalParts = computed(() => splitPrice(formatPrice(previewTotal.value, '')))

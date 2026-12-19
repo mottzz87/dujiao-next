@@ -35,6 +35,7 @@ interface ManualFormField {
 interface ManualFormProduct {
   itemKey: string
   productId: number
+  slug: string
   title: any
   fields: ManualFormField[]
   skuCount: number
@@ -394,6 +395,7 @@ export function useCheckout() {
       grouped.set(normalizedProductId, {
         itemKey: String(normalizedProductId),
         productId: normalizedProductId,
+        slug: String(item.slug || ''),
         title: item.title,
         fields,
         skuCount: 1,
@@ -810,6 +812,26 @@ export function useCheckout() {
     }
   }
 
+  // Muse 代注册：注册邮箱与当前登录/下单邮箱不一致时，提交前二次确认
+  const emailMismatchConfirm = ref<{ loginEmail: string; registerEmail: string } | null>(null)
+
+  const findRegisterEmailMismatch = () => {
+    const loginEmail = String(
+      userAuthStore.isAuthenticated ? (userAuthStore.user?.email || '') : guestEmail.value,
+    ).trim()
+    if (!loginEmail) return null
+    for (const product of manualFormProducts.value) {
+      if (product.slug !== 'claude-register-service') continue
+      const emailField = product.fields.find((field) => field.type === 'email' || field.key === 'email')
+      if (!emailField) continue
+      const registerEmail = String(manualFormData.value[product.itemKey]?.[emailField.key] || '').trim()
+      if (registerEmail && registerEmail.toLowerCase() !== loginEmail.toLowerCase()) {
+        return { loginEmail, registerEmail }
+      }
+    }
+    return null
+  }
+
   const handleSubmit = async () => {
     submitAttempted.value = true
     error.value = ''
@@ -818,6 +840,24 @@ export function useCheckout() {
       error.value = submitBlockedReason.value || t('checkout.errors.submitFailed')
       return
     }
+    const mismatch = findRegisterEmailMismatch()
+    if (mismatch) {
+      emailMismatchConfirm.value = mismatch
+      return
+    }
+    await doSubmit()
+  }
+
+  const confirmEmailMismatch = async () => {
+    emailMismatchConfirm.value = null
+    await doSubmit()
+  }
+
+  const cancelEmailMismatch = () => {
+    emailMismatchConfirm.value = null
+  }
+
+  const doSubmit = async () => {
 
     submitting.value = true
     try {
@@ -1186,5 +1226,8 @@ export function useCheckout() {
     submitting,
     canSubmit,
     handleSubmit,
+    emailMismatchConfirm,
+    confirmEmailMismatch,
+    cancelEmailMismatch,
   }
 }

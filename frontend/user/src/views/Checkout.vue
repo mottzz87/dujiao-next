@@ -254,6 +254,14 @@
         </aside>
       </div>
     </div>
+    <CheckoutEmailMismatchDialog
+      v-if="emailMismatchConfirm"
+      :login-email="emailMismatchConfirm.loginEmail"
+      :register-email="emailMismatchConfirm.registerEmail"
+      @confirm="confirmEmailMismatch"
+      @cancel="cancelEmailMismatch"
+    />
+
   </div>
 </template>
 
@@ -263,6 +271,7 @@ import { pageAlertVariant, pageAlertToneClass } from '../utils/alerts'
 import ImageCaptcha from '../components/captcha/ImageCaptcha.vue'
 import TurnstileCaptcha from '../components/captcha/TurnstileCaptcha.vue'
 import CheckoutManualForm from '../components/checkout/CheckoutManualForm.vue'
+import CheckoutEmailMismatchDialog from '../components/checkout/CheckoutEmailMismatchDialog.vue'
 import EmptyState from '../components/EmptyState.vue'
 import SmartImage from '../components/SmartImage.vue'
 import CheckoutSteps from '../components/checkout/CheckoutSteps.vue'
@@ -294,6 +303,7 @@ const {
   requiresOnlineChannel, paymentChannels, selectedChannelId, isChannelDisabledForAmount, channelAmountLimitHint,
   handleSelectChannel, formatChannelFeeRate, formatChannelFixedFee,
   submitting, canSubmit, handleSubmit,
+  emailMismatchConfirm, confirmEmailMismatch, cancelEmailMismatch,
 } = useCheckout()
 
 // 这两个引用仅通过模板字符串 ref 绑定（刷新/重置逻辑在 composable 内），
